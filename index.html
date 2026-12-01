@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Weather and air quality forecast dashboard for Ipil, Zamboanga Sibugay.">
+
+    <title>Ipil Air & Weather Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript File -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <h1>Ipil Air & Weather Dashboard</h1>
+
+            <p>
+                Weather and air-quality information for
+                Ipil, Zamboanga Sibugay
+            </p>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- INTRODUCTION -->
+        <section class="intro">
+            <h2>Weather & Air Quality Overview</h2>
+
+            <p>
+                Explore hourly temperature, relative humidity,
+                and air-quality forecasts for Ipil, Zamboanga Sibugay.
+                This dashboard combines weather and air-quality data
+                from two public APIs.
+            </p>
+        </section>
+
+
+        <!-- FORECAST SETTINGS -->
+        <section class="chart-card" aria-labelledby="forecast-heading">
+
+            <h2 id="forecast-heading">Forecast Settings</h2>
+
+            <div class="filter-container">
+
+                <label for="forecastDays">
+                    Choose Forecast Period:
+                </label>
+
+                <select id="forecastDays" name="forecastDays">
+                    <option value="1">Next 24 Hours</option>
+                    <option value="3">Next 3 Days</option>
+                    <option value="7">Next 7 Days</option>
+                </select>
+
+            </div>
+
+            <!-- API LOADING AND ERROR STATUS -->
+            <p
+                id="status"
+                class="status"
+                role="status"
+                aria-live="polite">
+                Preparing dashboard...
+            </p>
+
+        </section>
+
+
+        <!-- CHART 1: TEMPERATURE -->
+        <section class="chart-card" aria-labelledby="temperature-heading">
+
+            <h2 id="temperature-heading">
+                1. Temperature Forecast — Ipil
+            </h2>
+
+            <p class="chart-description">
+                Shows the hourly temperature forecast measured
+                in degrees Celsius (°C).
+            </p>
+
+            <div class="chart-container">
+
+                <canvas
+                    id="temperatureChart"
+                    role="img"
+                    aria-label="Hourly temperature forecast chart in degrees Celsius">
+                </canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART 2: RELATIVE HUMIDITY -->
+        <section class="chart-card" aria-labelledby="humidity-heading">
+
+            <h2 id="humidity-heading">
+                2. Relative Humidity Forecast — Ipil
+            </h2>
+
+            <p class="chart-description">
+                Shows the hourly relative humidity forecast
+                measured in percentage (%).
+            </p>
+
+            <div class="chart-container">
+
+                <canvas
+                    id="humidityChart"
+                    role="img"
+                    aria-label="Hourly relative humidity forecast chart in percent">
+                </canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART 3: AIR QUALITY -->
+        <section class="chart-card" aria-labelledby="air-quality-heading">
+
+            <h2 id="air-quality-heading">
+                3. Air Quality Forecast — Ipil
+            </h2>
+
+            <p class="chart-description">
+                Compares PM2.5 and PM10 concentrations
+                measured in micrograms per cubic meter (µg/m³).
+            </p>
+
+            <div class="chart-container">
+
+                <canvas
+                    id="airQualityChart"
+                    role="img"
+                    aria-label="Comparison of PM2.5 and PM10 air quality forecast">
+                </canvas>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+
+            <p>
+                Ipil Air & Weather Dashboard
+            </p>
+
+            <p>
+                Data Sources:
+                Open-Meteo Weather Forecast API and
+                Open-Meteo Air Quality API
+            </p>
+
+            <p>
+                Location: Ipil, Zamboanga Sibugay, Philippines
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
